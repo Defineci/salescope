@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SaleScope",
-  "version": "1.0.0",
-  "description": "Your Roblox accessory sales, yours and your groups', in one popup.",
+  "version": "1.1.0",
+  "description": "Your Roblox avatar item sales, yours and your groups', in one popup.",
   "permissions": ["storage", "unlimitedStorage", "alarms"],
   "host_permissions": [
     "https://users.roblox.com/*",
