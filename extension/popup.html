@@ -1,51 +1,60 @@
 <!doctype html>
 <meta charset="utf-8">
 <style>
-:root{--frame:#2a3cf0;--paper:#f3f5ff;--card:#fff;--tint:#dfe4ff;--ink:#0d1136;--mute:#6d729c;--sun:#ffd43b;--g:#c9f2d9;--o:#ffe3bd;--x:#e8eaf3}
-:root[data-theme=dark]{--frame:#1b2166;--paper:#12152f;--card:#1e2248;--tint:#2b3066;--ink:#eef0ff;--mute:#9da3d4;--g:#17503a;--o:#66431a;--x:#2b2e4d}
+:root{color-scheme:dark;--bg:#0a0712;--panel:#120d20;--card:#1a132e;--line:#2e2250;--text:#f5f2ff;--mute:#9c90c0;--acc:#9d5cff;--lilac:#c9b3ff;--g:#12402f;--o:#4a3014;--x:#241d38}
+:root[data-theme=light]{color-scheme:light;--bg:#efeafc;--panel:#f8f6ff;--card:#fff;--line:#ddd2f7;--text:#160d2e;--mute:#6d6190;--acc:#7c3aed;--lilac:#6d28d9;--g:#cdf3de;--o:#ffe5c2;--x:#ece9f4}
 *{box-sizing:border-box;scrollbar-width:none}
 ::-webkit-scrollbar{display:none}
 [hidden]{display:none!important}
-body{width:660px;height:600px;margin:0;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--frame);color:var(--ink);font:13px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-button,select{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--tint);padding:7px 12px}
-:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-header{display:flex;gap:8px;align-items:center;color:#fff}
-h1{margin:0 auto 0 2px;font:800 20px Bahnschrift,"Segoe UI",sans-serif}
-header button{background:#ffffff2b;font-weight:600}
-#pick{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#top{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}
-.tile{background:var(--card);border-radius:14px;padding:9px 12px}
-.tile b{display:block;font:700 24px/1.15 Bahnschrift,"Segoe UI",sans-serif}
-.tile span{color:var(--mute);font-weight:600}
+body{width:620px;height:600px;margin:0;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:hidden;background:radial-gradient(120% 55% at 50% 0,#7c3aed40,transparent),var(--bg);color:var(--text);font:13px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:6px 11px}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:1px}
+header{display:flex;gap:8px;align-items:center}
+header>img{width:34px;height:34px}
+h1{margin:0 auto 0 0;font:700 21px Bahnschrift,"Segoe UI",sans-serif}
+header button{height:36px;display:flex;align-items:center;gap:6px}
+#pick img{width:22px;height:22px;border-radius:7px}
+#pick img+img{margin-left:-12px}
+#top{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px}
+.tile{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px 12px;min-width:0}
+.tile:first-child{background:linear-gradient(140deg,#6d28d9,#9d5cff);border:0;color:#fff}
+.tile b{display:block;font:700 25px/1.2 Bahnschrift,"Segoe UI",sans-serif}
 .bars{display:flex;align-items:flex-end;gap:2px;height:52px}
-.bars i{flex:1;min-height:3px;border-radius:2px;background:var(--frame)}
-:root[data-theme=dark] .bars i{background:#8c98ff}
-main{flex:1;min-height:0;overflow:auto;border-radius:16px;background:var(--paper);padding:4px 10px 10px}
-h2{font-size:13px;margin:8px 2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
-details{background:var(--card);border-radius:13px;box-shadow:0 2px 0 #0d113626}
-details[open]{grid-column:1/-1;box-shadow:0 0 0 2px var(--frame)}
-summary{display:flex;gap:10px;padding:8px;cursor:pointer;list-style:none}
-.pic{width:68px;height:68px;flex:none;border-radius:10px;background:var(--tint);object-fit:contain}
-.info{min-width:0;flex:1}
-.info>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-small{color:var(--mute)}
-.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.pills span{padding:2px 7px;border-radius:99px;background:var(--tint);font-size:11px}
-.pills .rb{background:var(--sun);color:#0d1136;font-weight:700}
-.more{padding:0 8px 8px}
-ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
-li{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:9px;min-width:0}
-li.g{background:var(--g)}li.o{background:var(--o)}li.x{background:var(--x)}
-li img{width:22px;height:22px;border-radius:50%;background:var(--card)}
-li span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{display:flex;width:34px;height:34px;margin-left:auto;align-items:center;justify-content:center;border-radius:11px;background:var(--frame);color:#fff;text-decoration:none;font-size:17px}
-.over{position:fixed;top:54px;right:12px;width:300px;max-height:500px;overflow:auto;padding:10px;border-radius:14px;background:var(--card);box-shadow:0 14px 34px #0006;display:flex;flex-direction:column;gap:8px}
-.over label{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
-#msg{color:#fff;margin:-4px 2px;font-size:12px}
+.bars i{flex:1;min-height:3px;border-radius:3px;background:linear-gradient(var(--lilac),var(--acc))}
+main{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;gap:7px}
+details{flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+details[open]{border-color:var(--acc)}
+summary{display:grid;grid-template-columns:54px minmax(0,1fr) 60px 60px 90px;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;list-style:none;text-align:center}
+.pic{width:54px;height:54px;border-radius:11px;background:var(--panel);object-fit:contain}
+.name{text-align:left;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+summary small{display:block;color:var(--mute);font-size:11px}
+summary b{font:700 17px Bahnschrift,"Segoe UI",sans-serif}
+summary .earn b{color:var(--lilac)}
+.more{padding:8px 10px 10px;border-top:1px solid var(--line);background:var(--panel)}
+ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+li{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 8px;border-radius:9px;background:var(--x)}
+li.g{background:var(--g)}li.o{background:var(--o)}
+li img{width:22px;height:22px;flex:none;border-radius:50%;background:var(--card)}
+li span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+li small{color:var(--mute);white-space:nowrap}
+.go{display:flex;width:36px;height:36px;margin-left:auto;align-items:center;justify-content:center;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-size:18px}
+.over{position:fixed;z-index:2;top:54px;right:12px;width:290px;max-height:520px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 18px 50px #000a}
+.row{display:flex;width:100%;align-items:center;gap:10px;margin-bottom:5px;text-align:left}
+.row img{width:30px;height:30px;border-radius:9px;background:var(--panel)}
+.row span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row i{width:32px;height:18px;border-radius:99px;background:var(--line);position:relative}
+.row i:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.row[aria-pressed=true]{border-color:var(--acc)}
+.row[aria-pressed=true] i{background:var(--acc)}
+.row[aria-pressed=true] i:after{left:16px}
+.over h2{font-size:12px;color:var(--mute);margin:4px 4px 6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.opts button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#msg{margin:-3px 2px;font-size:12px;color:var(--lilac)}
 #msg:empty{display:none}
 </style>
-<header><h1>SaleScope</h1><button id="pick" aria-expanded="false"></button><button id="refresh">↻</button><button id="gear">⚙</button></header>
+<header><img src="icons/icon128.png" alt=""><h1>SaleScope</h1><button id="pick"></button><button id="refresh">↻</button><button id="gear">⚙</button></header>
 <div id="top"></div>
 <p id="msg" role="status"></p>
 <main id="list"></main>

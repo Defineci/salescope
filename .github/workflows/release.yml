@@ -2,7 +2,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ["extension/**", "windows/**"]
+    paths: ["extension/**", "windows/**", "scripts/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +16,8 @@ jobs:
       - run: |
           V="$(jq -r .version extension/manifest.json)"
           if gh release view "v$V" >/dev/null 2>&1; then exit 0; fi
+          pip install pillow
+          python scripts/make_icons.py
           (cd extension && zip -r ../salescope.zip .)
           echo "$V" > version.txt
           gh release create "v$V" salescope.zip version.txt windows/update.cmd windows/SaleScope-Setup.cmd --target "$GITHUB_SHA" --title "v$V" --generate-notes
