@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+:root{--ink:#171a3a;--panel:#232759;--text:#eef0ff;--mute:#9ea4d6;--gold:#ffc857;--teal:#56d6c9;color-scheme:dark}
+*{box-sizing:border-box}
+body{width:420px;height:580px;margin:0;display:flex;flex-direction:column;background:var(--ink);color:var(--text);font:13px/1.4 Bahnschrift,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{padding:14px 16px 10px;background:var(--panel);border-radius:0 0 18px 18px}
+.row{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #454b8c;background:none;border-radius:99px;padding:3px 11px}
+button.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#totals{display:flex;gap:28px;margin:10px 0 4px}
+#totals b{display:block;font-size:30px;line-height:1.1;color:var(--gold)}
+#totals span,small,.mute{color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:36px;margin:8px 0}
+.bars i{flex:1;min-height:2px;background:var(--teal);border-radius:2px 2px 0 0}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 4px;flex:none}
+#chips button{white-space:nowrap}
+#msg{margin:4px 16px;color:var(--mute)}
+main{flex:1;overflow:auto;padding:0 16px 12px}
+details{border-bottom:1px solid #343975}
+summary{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;cursor:pointer;list-style:none}
+summary img{width:44px;height:44px;border-radius:9px;background:var(--panel)}
+summary div{min-width:0}
+summary b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right}
+ul{list-style:none;margin:0 0 10px;padding:0}
+li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+</style>
+<header>
+  <div class="row"><h1>SaleScope</h1><button id="refresh"></button></div>
+  <div id="totals"></div>
+  <div id="chart" class="bars"></div>
+</header>
+<nav id="chips"></nav>
+<p id="msg" role="status"></p>
+<main id="list"></main>
+<script src="popup.js"></script>

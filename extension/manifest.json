@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "SaleScope",
+  "version": "1.0.0",
+  "description": "Your Roblox accessory sales, yours and your groups', in one popup.",
+  "permissions": ["storage", "unlimitedStorage", "alarms"],
+  "host_permissions": [
+    "https://users.roblox.com/*",
+    "https://groups.roblox.com/*",
+    "https://economy.roblox.com/*",
+    "https://catalog.roblox.com/*",
+    "https://thumbnails.roblox.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "SaleScope" }
+}
