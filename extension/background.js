@@ -2,7 +2,9 @@ const DAY = 864e5;
 const get = (k) => chrome.storage.local.get(k);
 const set = (o) => chrome.storage.local.set(o);
 function ensure() {
-  for (const [name, periodInMinutes] of [["disk", 1], ["watch", 15]]) chrome.alarms.get(name).then((a) => a || chrome.alarms.create(name, { periodInMinutes }));
+  for (const [name, periodInMinutes] of [["disk", 0.5], ["watch", 15]]) {
+    chrome.alarms.get(name).then((a) => (a && a.periodInMinutes === periodInMinutes) || chrome.alarms.create(name, { periodInMinutes }));
+  }
 }
 ensure();
 chrome.runtime.onStartup.addListener(ensure);

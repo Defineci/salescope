@@ -8,11 +8,11 @@ curl.exe -fsSL -o "%HOME_DIR%\update.cmd" "%BASE%/update.cmd" || goto :fail
 if exist "%HOME_DIR%\version.txt" del "%HOME_DIR%\version.txt"
 call "%HOME_DIR%\update.cmd" || goto :fail
 rem conhost --headless runs the updater without a window and without VBScript.
-schtasks /create /f /sc minute /mo 10 /tn "SaleScopeUpdate" /tr "conhost.exe --headless cmd.exe /c \"%HOME_DIR%\update.cmd\"" >nul || echo Could not set up automatic updates.
+schtasks /create /f /sc minute /mo 1 /tn "SaleScopeUpdate" /tr "conhost.exe --headless cmd.exe /c \"%HOME_DIR%\update.cmd\"" >nul || echo Could not set up automatic updates.
 <nul set /p "=%HOME_DIR%\extension" | clip
 echo.
-echo Open chrome://extensions, turn on Developer mode, click "Load unpacked"
-echo and paste the folder path (already copied).
+echo Done. First install only: open chrome://extensions, turn on Developer mode,
+echo click "Load unpacked" and paste the folder path (already copied).
 pause
 exit /b 0
 :fail
