@@ -1,7 +1,14 @@
-// popup add-ons: the recent sales feed and the notification switches in settings
+// popup add-ons: the store page button, the recent sales feed and the notification switches in settings
+
+// Roblox's own site icon, as the browser has it
+const robloxIcon = chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent("https://www.roblox.com/")}&size=32`);
+const storeLink = (it) => `<a class="icon" style="margin-left:auto;margin-right:8px" target="_blank" title="Roblox" aria-label="Roblox" href="https://www.roblox.com/${it.type === "Bundle" ? "bundles" : "catalog"}/${it.id}/"><img src="${robloxIcon}" alt="" style="width:20px;height:20px;background:none"></a>`;
+
 const overview = left;
 left = (tx) => {
-  if (items.some((i) => i.uid === picked)) return overview(tx);
+  const open = items.find((i) => i.uid === picked);
+  // sits just before the Creator Hub button
+  if (open) return overview(tx).replace('<a class="icon"', `${storeLink(open)}<a class="icon"`);
   const sales = items.flatMap((i) => i.all.map((t) => ({ t, i }))).sort((a, b) => b.t[1] - a.t[1]).slice(0, 12);
   const need = [...new Set(sales.map((s) => s.t[4]).filter((id) => id && !(id in faces)))];
   if (need.length) {
